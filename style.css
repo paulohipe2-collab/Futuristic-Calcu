@@ -1,0 +1,183 @@
+/* ==================== RESET & GLOBAL STYLES ==================== */
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000010;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  perspective: 1000px;
+}
+
+/* ==================== BACKGROUND CANVAS ==================== */
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==================== CONTAINER (Login, Register, Forgot, Calculator) ==================== */
+.container {
+  background: rgba(10, 25, 50, 0.95);
+  padding: 30px 35px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 180, 255, 0.3), 0 0 60px rgba(0, 100, 255, 0.2);
+  width: 350px;
+  z-index: 100;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease, transform 0.4s ease;
+}
+
+/* Only forms get the 3D flip effect, NOT calculator */
+.container:not(.calculator):hover {
+  transform: rotateX(5deg) rotateY(10deg) scale(1.05);
+  box-shadow: 0 0 50px rgba(0, 200, 255, 0.6), 0 0 100px rgba(0, 150, 255, 0.4);
+}
+
+/* ==================== FORM STYLES (Login, Register, Forgot Password) ==================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #00e6ff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(0, 230, 255, 0.5);
+}
+
+input {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(0, 20, 50, 0.8);
+  color: #00e6ff;
+  box-shadow: inset 0 0 8px rgba(0, 180, 255, 0.6);
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  box-shadow: inset 0 0 15px rgba(0, 200, 255, 0.8);
+}
+
+input::placeholder {
+  color: rgba(0, 230, 255, 0.5);
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #021d3a, #032f5b);
+  color: #00e6ff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 150, 255, 0.2);
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  background: linear-gradient(145deg, #023b7a, #035cb3);
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.8), 0 0 30px rgba(0, 150, 255, 0.4);
+  transform: scale(1.08);
+}
+
+button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
+}
+
+a {
+  color: #00e6ff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  align-self: flex-end;
+  margin-top: 5px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== CALCULATOR SPECIFIC STYLES ==================== */
+.calculator {
+  width: 320px;
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  font-size: 2rem;
+  text-align: right;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(0, 20, 50, 0.8);
+  color: #00e6ff;
+  box-shadow: inset 0 0 8px rgba(0, 180, 255, 0.6);
+  outline: none;
+  text-shadow: 0 0 8px rgba(0, 200, 255, 0.7);
+  transition: all 0.3s ease;
+}
+
+/* Calculator buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.buttons button {
+  padding: 20px;
+  font-size: 1.2rem;
+  user-select: none;
+  z-index: 101;
+}
+
+/* Equal button (spans 2 columns) */
+.equal {
+  grid-column: span 2;
+  background: linear-gradient(145deg, #024a1a, #036b2b);
+}
+
+.equal:hover {
+  background: linear-gradient(145deg, #027a2a, #04ab3b);
+}
+
+/* ==================== ANIMATIONS ==================== */
+/* Pulse effect when calculation happens */
+.pulse {
+  animation: pulseCalc 0.3s ease;
+}
+
+@keyframes pulseCalc {
+  0% { 
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.3), 0 0 60px rgba(0, 100, 255, 0.2); 
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(0, 230, 255, 0.6), 0 0 80px rgba(0, 150, 255, 0.4); 
+  }
+  100% { 
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.3), 0 0 60px rgba(0, 100, 255, 0.2); 
+  }
+}
